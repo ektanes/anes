@@ -44,11 +44,11 @@ h1 span { color: #537100; }
 .board-actions { display: flex; gap: 9px; align-items: center; }
 .search input { width: min(320px, 32vw); }
 input, select { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid #b9c1b5; border-radius: 8px; background: #fff; color: var(--ink); }
-input::placeholder { color: #798178; }
+input::placeholder { color: #5f665e; }
 .add-form { display: grid; grid-template-columns: 1.1fr .9fr 1fr 1.2fr .9fr 1.4fr auto; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: #f7f7ef; }
 .add-form label { min-width: 0; color: var(--ink-soft); font-size: .74rem; font-weight: 650; }
 .add-form input, .add-form select { display: block; margin-top: 7px; font-size: .84rem; }
-.button { min-height: 42px; padding: 0 15px; border: 1px solid var(--ink); border-radius: 8px; cursor: pointer; font-weight: 700; white-space: nowrap; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 15px; border: 1px solid var(--ink); border-radius: 8px; cursor: pointer; font-weight: 700; white-space: nowrap; }
 .button-primary { align-self: end; background: var(--ink); color: #fff; }
 .button-primary:hover { background: #2a3a31; }
 .button-quiet { background: transparent; color: var(--ink); }

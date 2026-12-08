@@ -59,6 +59,7 @@ function render() {
   $("table-empty").hidden = records.length > 0;
 }
 function escapeHtml(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]; }); }
+document.querySelector('label[for="csv-file"]').addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("csv-file").click(); } });
 $("csv-file").addEventListener("change", async function (event) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
@@ -69,4 +70,3 @@ $("csv-file").addEventListener("change", async function (event) {
 $("load-sample").addEventListener("click", function () { records = example.slice(); render(); $("status").textContent = "Fictional example data is ready to explore."; });
 $("clear-data").addEventListener("click", function () { records = []; render(); $("status").textContent = "View cleared. No file was saved or uploaded."; });
 render();
-

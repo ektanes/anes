@@ -9,7 +9,7 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../../README.md" aria-label="Fieldnote Studio home"><span class="brand-mark">F</span><span>FIELDNOTE <small>STUDIO</small></span></a>
+    <a class="brand" href="./" aria-label="Fieldnote Studio home"><span class="brand-mark">F</span><span>FIELDNOTE <small>STUDIO</small></span></a>
     <span class="privacy"><i></i> Local workspace · nothing uploaded</span>
   </header>
   <main class="shell">
@@ -18,7 +18,7 @@
       <h1>See what your content <em>moves.</em></h1>
       <p class="lede">Bring campaign metrics into one calm view. Start with the fictional sample, or load your own CSV. Your file stays in this browser.</p>
       <div class="actions">
-        <label class="button primary" for="csv-file">Import CSV</label>
+        <label class="button primary" for="csv-file" tabindex="0" role="button">Import CSV</label>
         <input id="csv-file" type="file" accept=".csv,text/csv" hidden>
         <button class="button quiet" id="load-sample" type="button">Load example data</button>
         <button class="text-button" id="clear-data" type="button">Clear view</button>
@@ -40,8 +40,8 @@
     </section>
 
     <section class="panel table-panel">
-      <div class="section-heading"><div><p class="eyebrow">CONTENT LOG</p><h2>Campaign rows</h2></div><a class="template-link" href="../../analytics/sample_campaign_metrics.csv" download>Get the CSV template ↗</a></div>
-      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Platform</th><th>Format</th><th>Topic</th><th>Reach</th><th>Clicks</th><th>Leads</th><th>Spend</th></tr></thead><tbody id="campaign-rows"></tbody></table></div>
+      <div class="section-heading"><div><p class="eyebrow">CONTENT LOG</p><h2>Campaign rows</h2></div><a class="template-link" href="sample_campaign_metrics.csv" download>Get the CSV template ↗</a></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Platform</th><th scope="col">Format</th><th scope="col">Topic</th><th scope="col">Reach</th><th scope="col">Clicks</th><th scope="col">Leads</th><th scope="col">Spend</th></tr></thead><tbody id="campaign-rows"></tbody></table></div>
       <p id="table-empty" class="empty">Nothing to show yet.</p>
     </section>
 
@@ -50,4 +50,3 @@
   <script src="app.js"></script>
 </body>
 </html>
-

@@ -15,6 +15,8 @@ const emptyState = document.getElementById("empty-state");
 const notice = document.getElementById("notice");
 const search = document.getElementById("search");
 const importFile = document.getElementById("import-file");
+const importLabel = document.querySelector('label[for="import-file"]');
+importLabel.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); importFile.click(); } });
 
 function readLeads() {
   try {
@@ -84,7 +86,7 @@ function render() {
       '<td>' + source + '</td>' +
       '<td><label class="visually-hidden" for="stage-' + safeText(lead.id) + '">Stage for ' + safeText(lead.businessName) + '</label><select id="stage-' + safeText(lead.id) + '" data-stage>' + stageOptions(lead.stage) + '</select></td>' +
       '<td><small>' + safeText(lead.notes || "Add a verified observation or next step.") + '</small></td>' +
-      '<td><button class="remove" type="button" data-remove>Remove</button></td>' +
+      '<td><button class="remove" type="button" data-remove aria-label="Remove ' + safeText(lead.businessName) + '">Remove</button></td>' +
       '</tr>';
   }).join("");
   emptyState.hidden = visible.length > 0;
@@ -203,11 +205,10 @@ rows.addEventListener("click", function (event) {
 });
 document.getElementById("export").addEventListener("click", function () {
   const columns = ["businessName", "businessType", "location", "sourceUrl", "stage", "notes", "createdAt"];
-  function csv(value) { return '"' + String(value == null ? "" : value).replace(/"/g, '""') + '"'; }
+  function csv(value) { let text = String(value == null ? "" : value); if (/^[=+\-@\t\r]/.test(text)) text = "'" + text; return '"' + text.replace(/"/g, '""') + '"'; }
   const content = [columns.join(","), ...leads.map(function (lead) {
     return columns.map(function (column) { return csv(lead[column]); }).join(",");
-  })].join("
-");
+  })].join("\r\n");
   const blob = new Blob([content], { type: "text/csv;charset=utf-8" });
   const link = document.createElement("a");
   const objectUrl = URL.createObjectURL(blob);
@@ -218,4 +219,3 @@ document.getElementById("export").addEventListener("click", function () {
   notice.textContent = "CSV exported.";
 });
 render();
-

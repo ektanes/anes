@@ -24,7 +24,7 @@
         </div>
         <div class="intro-note">
           <span class="note-dot" aria-hidden="true"></span>
-          <p>No messages send from this app. Every outreach step stays manual.</p>
+          <p>No messages are sent from this app. Every outreach step stays manual.</p>
         </div>
       </section>
 
@@ -46,7 +46,7 @@
               <span class="visually-hidden">Search prospects</span>
               <input id="search" type="search" placeholder="Search name, city, or notes">
             </label>
-            <label class="button button-quiet" for="import-file">Import CSV</label>
+            <label class="button button-quiet" for="import-file" tabindex="0" role="button">Import CSV</label>
             <input id="import-file" type="file" accept=".csv,text/csv" hidden>
             <button class="button button-quiet" id="export" type="button">Export CSV</button>
           </div>
@@ -88,7 +88,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Business</th><th>Location</th><th>Source</th><th>Stage</th><th>Next step</th><th><span class="visually-hidden">Actions</span></th></tr>
+              <tr><th scope="col">Business</th><th scope="col">Location</th><th scope="col">Source</th><th scope="col">Stage</th><th scope="col">Next step</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
             </thead>
             <tbody id="prospect-rows"></tbody>
           </table>
@@ -116,4 +116,3 @@
   </div>
 </body>
 </html>
-
